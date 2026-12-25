@@ -9,8 +9,9 @@ import {
   UpcomingEventCard,
 } from "@/components/sections/UpcomingEventsSection";
 import {
+  archivedEvents,
   eventCategories,
-  events,
+  featuredCompletedEvents,
   matchesFilter,
   type EventFilter,
 } from "@/data/events";
@@ -40,17 +41,34 @@ export const Route = createFileRoute("/events/")({
 
 function EventsPage() {
   const [filter, setFilter] = useState<EventFilter>("All");
-  const visible = events.filter((event) => matchesFilter(event, filter));
+  const visible = archivedEvents.filter((event) => matchesFilter(event, filter));
 
   return (
     <>
       <PageHeader
         eyebrow="Events"
-        title="What we organise"
+        title="Our Events & Experiences"
         description="Every MLSC @ VIEW event — competitions, workshops, expos and community activities."
       />
 
-      <section id="upcoming-events" className="border-b border-border bg-surface">
+      <section id="completed-events" className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 md:py-20">
+        <Reveal>
+          <p className="text-sm font-semibold text-primary">Our experiences</p>
+          <h2 className="mt-2 text-3xl font-bold sm:text-4xl">Completed Events</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+            Explore the sessions and competitions our community has completed, captured through real MLSC event photographs.
+          </p>
+        </Reveal>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredCompletedEvents.map((event, index) => (
+            <Reveal key={event.slug} delay={index * 0.06} className="h-full">
+              <EventCard event={event} completed />
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section id="upcoming-events" className="border-y border-border bg-surface">
         <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 md:py-20">
           <Reveal>
             <p className="text-sm font-semibold text-primary">Coming next</p>
@@ -80,7 +98,7 @@ function EventsPage() {
 
       <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 md:py-20">
         <Reveal>
-          <h2 className="text-3xl font-bold sm:text-4xl">Past Events</h2>
+          <h2 className="text-3xl font-bold sm:text-4xl">More Past Events</h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
             Explore competitions, workshops, expos, and community activities organized by MLSC @ VIEW.
           </p>

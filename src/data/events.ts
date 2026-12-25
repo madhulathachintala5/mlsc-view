@@ -72,6 +72,29 @@ const eventAsset = (filename: string) => `${import.meta.env.BASE_URL}assets/even
 
 export const events: MlscEvent[] = [
   {
+    slug: "codechef-session",
+    title: "CodeChef Session",
+    category: "Workshop",
+    organizer: "MLSC @ VIEW",
+    summary:
+      "A technical learning session introducing students to CodeChef, competitive programming and coding practice.",
+    description:
+      "A technical learning session conducted to introduce students to CodeChef, competitive programming and coding practice.",
+    facts: [{ label: "Format", value: "Technical learning session" }],
+    details: [
+      {
+        heading: "Event Highlights & Key Takeaways",
+        items: [
+          "Introduction to the CodeChef platform.",
+          "Introduction to competitive programming.",
+          "Coding practice.",
+        ],
+      },
+    ],
+    gallery: [],
+    galleryNote: "Session-specific photographs can be added when they are available.",
+  },
+  {
     slug: "techritz-2k26",
     title: "Coding Contest 2K26 – TechRitz",
     category: "Competition",
@@ -114,6 +137,58 @@ export const events: MlscEvent[] = [
       { src: eventAsset("techritz-2k26-lab-09.jpeg"), alt: "View across the computer lab during TechRitz 2K26" },
       { src: eventAsset("techritz-2k26-lab-10.jpeg"), alt: "Participants working through the coding contest at their computers" },
       { src: eventAsset("techritz-2k26-poster.jpeg"), alt: "Official Coding Contest 2K26 – TechRitz poster" },
+    ],
+  },
+  {
+    slug: "techritz-2k26",
+    title: "Coding Contest 2K26 – TechRitz",
+    category: "Competition",
+    date: "October 15 & 16, 2026",
+    sortKey: "2026-10-16",
+    organizer: "Microsoft Learn Student Community (MLSC)",
+    summary:
+      "A completed two-round coding competition conducted by MLSC in collaboration with CodeChef.",
+    description:
+      "Coding Contest 2K26 – TechRitz brought students together to test their programming skills, sharpen problem-solving abilities and compete with fellow coders. Organized by MLSC in collaboration with CodeChef, the competition challenged participants to think logically, practice coding and showcase their programming abilities.",
+    tagline: "Think. Code. Compete. Conquer.",
+    collaboration: "CodeChef",
+    registrationFee: "₹50",
+    prizes: [
+      { place: "1st Place", reward: "CodeChef Pro" },
+      { place: "2nd Place", reward: "CodeChef Pro" },
+      { place: "3rd Place", reward: "CodeChef Pro" },
+    ],
+    participantBenefit: "50% OFF on CodeChef Pro",
+    details: [
+      {
+        heading: "Competition format",
+        items: ["The competition was conducted in two rounds."],
+      },
+      {
+        heading: "Prizes & participant benefit",
+        items: [
+          "CodeChef Pro for 1st, 2nd and 3rd place.",
+          "All participants receive 50% OFF on CodeChef Pro.",
+        ],
+      },
+    ],
+    facts: [
+      { label: "In collaboration with", value: "CodeChef" },
+      { label: "Registration fee", value: "₹50" },
+      { label: "Format", value: "Two rounds" },
+    ],
+    cover: eventAsset("techritz-2k26-lab-06.jpeg"),
+    poster: eventAsset("techritz-2k26-poster.jpeg"),
+    gallery: [
+      { src: eventAsset("techritz-2k26-lab-01.jpeg"), alt: "Students taking part in the TechRitz 2K26 coding contest in the computer lab" },
+      { src: eventAsset("techritz-2k26-lab-02.jpeg"), alt: "Contestants working at desktop computers during TechRitz 2K26" },
+      { src: eventAsset("techritz-2k26-lab-03.jpeg"), alt: "Participants focused on their coding contest work in the lab" },
+      { src: eventAsset("techritz-2k26-lab-04.jpeg"), alt: "Students speaking during the TechRitz 2K26 coding contest" },
+      { src: eventAsset("techritz-2k26-lab-05.jpeg"), alt: "Participants working at their computers during the event" },
+      { src: eventAsset("techritz-2k26-lab-06.jpeg"), alt: "Participants posing in the lab with TechRitz round information displayed on the screen" },
+      { src: eventAsset("techritz-2k26-lab-07.jpeg"), alt: "Students reviewing paperwork during the coding contest" },
+      { src: eventAsset("techritz-2k26-lab-09.jpeg"), alt: "View across the computer lab during TechRitz 2K26" },
+      { src: eventAsset("techritz-2k26-lab-10.jpeg"), alt: "Participants working through the coding contest at their computers" },
     ],
   },
   {
@@ -346,6 +421,16 @@ export const eventCategories = [
 ] as const;
 
 export type EventFilter = (typeof eventCategories)[number];
+
+export const featuredCompletedEvents = events.filter(
+  (event) => event.slug === "codechef-session" || event.slug === "techritz-2k26",
+);
+
+export const featuredCompletedEventSlugs = featuredCompletedEvents.map((event) => event.slug);
+
+export const archivedEvents = events.filter(
+  (event) => !featuredCompletedEventSlugs.includes(event.slug),
+);
 
 export function matchesFilter(event: MlscEvent, filter: EventFilter): boolean {
   switch (filter) {

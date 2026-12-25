@@ -6,7 +6,7 @@ import { EventCover } from "@/components/EventCover";
 import { Button } from "@/components/ui/button";
 import type { MlscEvent } from "@/data/events";
 
-export function EventCard({ event }: { event: MlscEvent }) {
+export function EventCard({ event, completed = false }: { event: MlscEvent; completed?: boolean }) {
   return (
     <motion.article
       whileHover={{ y: -6 }}
@@ -18,18 +18,27 @@ export function EventCard({ event }: { event: MlscEvent }) {
         <span className="absolute top-3 left-3 rounded-full bg-background/90 px-3 py-1 text-xs font-semibold text-primary backdrop-blur">
           {event.category}
         </span>
+        {completed && (
+          <span className="absolute top-3 right-3 rounded-full border border-border/70 bg-background/95 px-3 py-1 text-xs font-semibold text-foreground backdrop-blur">
+            Completed
+          </span>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col p-5">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5">
-            <CalendarDays className="size-3.5" aria-hidden="true" />
-            {event.date}
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <MapPin className="size-3.5" aria-hidden="true" />
-            {event.organizer}
-          </span>
+          {event.date && (
+            <span className="inline-flex items-center gap-1.5">
+              <CalendarDays className="size-3.5" aria-hidden="true" />
+              {event.date}
+            </span>
+          )}
+          {event.venue && (
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="size-3.5" aria-hidden="true" />
+              {event.venue}
+            </span>
+          )}
         </div>
 
         <h3 className="mt-2 text-lg font-semibold tracking-tight">{event.title}</h3>
