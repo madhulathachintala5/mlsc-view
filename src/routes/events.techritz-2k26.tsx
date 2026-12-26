@@ -1,4 +1,4 @@
-import { Link, createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -22,6 +22,9 @@ import { getUpcomingEvent } from "@/data/upcoming-events";
 const event = getUpcomingEvent("coding-contest-2k26-techritz");
 
 export const Route = createFileRoute("/events/techritz-2k26")({
+  beforeLoad: () => {
+    throw redirect({ to: "/events/$slug", params: { slug: "techritz-2k26" } });
+  },
   head: () => ({
     meta: [
       { title: "Coding Contest 2K26 – TechRitz — MLSC @ VIEW" },

@@ -1,2 +1,2 @@
 Open tasks:
-- None.
+- Add the separate CodeChef Session photo gallery when the user sends its photographs.

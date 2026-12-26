@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
+import { ArrowRight, Building2, CalendarDays } from "lucide-react";
 
 import { EventCover } from "@/components/EventCover";
 import { Button } from "@/components/ui/button";
@@ -33,10 +33,10 @@ export function EventCard({ event, completed = false }: { event: MlscEvent; comp
               {event.date}
             </span>
           )}
-          {event.venue && (
+          {(event.venue || event.organizer) && (
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="size-3.5" aria-hidden="true" />
-              {event.venue}
+              <Building2 className="size-3.5" aria-hidden="true" />
+              {event.venue ?? event.organizer}
             </span>
           )}
         </div>
@@ -52,7 +52,7 @@ export function EventCard({ event, completed = false }: { event: MlscEvent; comp
         <div className="mt-5 pt-1">
           <Button asChild variant="secondary" size="sm" className="rounded-full">
             <Link to="/events/$slug" params={{ slug: event.slug }}>
-              View Details
+              {completed ? "Explore Event" : "View Details"}
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </Button>

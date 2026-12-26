@@ -37,7 +37,7 @@ function GalleryPage() {
       <PageHeader
         eyebrow="Gallery"
         title="Moments from our community"
-        description="Photographs and branded artwork from MLSC @ VIEW events."
+        description="A visual record of MLSC @ VIEW sessions, competitions, workshops and community events."
       />
 
       <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 md:py-20">
@@ -61,10 +61,9 @@ function GalleryPage() {
           </div>
         )}
 
-        <h2 className="text-xl font-semibold">Event artwork</h2>
+        <h2 className="text-xl font-semibold">Event photographs &amp; artwork</h2>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-          Until official event photographs are added, each event is represented by its
-          branded MLSC cover graphic.
+          Browse real moments from MLSC events alongside official event covers.
         </p>
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
